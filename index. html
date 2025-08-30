@@ -1,0 +1,149 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Selamat Ulang Tahun, Keyla!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#ffecd2;
+      --bg2:#fcb69f;
+      --accent:#ff6b81;
+      --card:#ffffffcc;
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    html,body{height:100%;margin:0}
+    body{
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;align-items:center;justify-content:center;padding:24px;
+    }
+    .card{
+      width:min(880px,96%);
+      background:var(--card);
+      border-radius:20px;padding:28px;box-shadow:0 12px 40px rgba(0,0,0,0.18);
+      position:relative;overflow:hidden;
+    }
+    h1{margin:0;font-size:40px;letter-spacing:-1px;color:#3a1b1b}
+    h2{margin:6px 0 18px;font-size:18px;font-weight:600;color:#5a2d2d}
+    p{margin:0 0 18px;color:#3a1b1bde;line-height:1.5}
+    .meta{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+    .age{
+      background:linear-gradient(90deg,#fff9,#fff0);padding:18px 22px;border-radius:14px;font-weight:800;font-size:28px;color:var(--accent);
+      box-shadow:0 6px 18px rgba(255,107,129,0.15);
+    }
+    .right{flex:1}
+    .btn{
+      display:inline-block;padding:10px 16px;border-radius:12px;background:var(--accent);color:white;font-weight:700;text-decoration:none;cursor:pointer;border:none;
+      box-shadow:0 8px 20px rgba(255,107,129,0.18);
+    }
+    .note{font-size:14px;color:#6b4b4b}/* Confetti */
+.confetti-piece{position:absolute;width:10px;height:14px;opacity:0;transform-origin:center;pointer-events:none}
+
+/* Heart */
+.heart{
+  width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:14px;
+  background:radial-gradient(circle at 30% 20%, #fff 0%, #ffdbe0 12%, #ff9fb7 45%);
+  box-shadow:0 8px 30px rgba(255,107,129,0.12);
+}
+.heart svg{width:46px;height:46px}
+
+.footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.signature{font-weight:700;color:#6b2b2b}
+
+/* Responsive */
+@media (max-width:560px){h1{font-size:28px}.age{font-size:22px;padding:12px 16px}}
+
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div style="display:flex;align-items:center;">
+      <div class="heart" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <path d="M23.6 6.8c-2-2.3-5.5-2.5-7.8-.5L16 6l-.8-.7c-2.3-2-5.8-1.8-7.8.5-2.3 2.8-2 7 0.8 9.6L16 28l7.8-11.6c2.8-2.6 3.1-6.8.0-9.6z" fill="#ff5d7a"/>
+        </svg>
+      </div>
+      <div class="right">
+        <h1>Selamat Ulang Tahun, Keyla Alivia Mahfud 🎉</h1>
+        <h2>Selamat datang di usia 18 — resmi dewasa, tapi tetap cantik seperti selalu</h2>
+        <p>Semoga hari ini dipenuhi tawa, kejutan manis, dan semua yang kamu impikan. Terima kasih sudah menjadi cahaya dalam hari-hariku. Semoga setiap langkahmu diberkati, dan kita bisa membuat lebih banyak kenangan bareng.</p>
+      </div>
+      <div class="age" title="Umur">
+        18
+      </div>
+    </div><div class="footer">
+  <div class="note">Buka hadiah kecil ini dan tekan tombol untuk dengar ucapan spesial.</div>
+  <div>
+    <button class="btn" id="playBtn">Putar Ucapan 🎵</button>
+  </div>
+</div>
+
+<div style="margin-top:16px;text-align:center;color:#5a2d2d;font-weight:600">Dari: <span class="signature">(Nama Kamu)</span></div>
+
+  </div>  <script>
+    // Confetti generator (simple)
+    const card = document.getElementById('card');
+    function makeConfetti(){
+      const colors = ['#ff6b81','#ffd166','#9ae6b4','#a0c4ff','#ffb3c6'];
+      for(let i=0;i<22;i++){
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random()*100 + '%';
+        el.style.top  = '-10%';
+        el.style.background = colors[Math.floor(Math.random()*colors.length)];
+        el.style.width = (6+Math.random()*12)+'px';
+        el.style.height = (8+Math.random()*14)+'px';
+        el.style.borderRadius = Math.random()>0.5? '2px':'50%';
+        card.appendChild(el);
+        // animate
+        const duration = 2500 + Math.random()*1800;
+        el.animate([
+          {transform: `translateY(0) rotate(0deg)`, opacity:1},
+          {transform: `translateY(${400+Math.random()*200}px) rotate(${Math.random()*720-360}deg)`, opacity:0.9}
+        ],{duration:duration, easing:'cubic-bezier(.2,.7,.2,1)'})
+        setTimeout(()=>el.remove(), duration+50);
+      }
+    }
+
+    // Play a short melody synthesized with WebAudio
+    const playBtn = document.getElementById('playBtn');
+    playBtn.addEventListener('click',()=>{
+      makeConfetti();
+      playMelody();
+    });
+
+    function playMelody(){
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [523.25,659.25,784.00,659.25,523.25,659.25,784.00,659.25]; // simple arpeggio
+      let t = ctx.currentTime;
+      notes.forEach((freq,i)=>{
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = freq;
+        g.gain.value = 0.0001;
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t + i*0.25);
+        g.gain.exponentialRampToValueAtTime(0.18, t + i*0.25 + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + i*0.25 + 0.25);
+        o.stop(t + i*0.25 + 0.28);
+      });
+
+      // spoken message using Speech Synthesis (if available)
+      const msg = `Hai Keyla Alivia Mahfud. Selamat ulang tahun yang ke delapan belas. Semoga bahagia selalu dan semua mimpimu tercapai.`;
+      if('speechSynthesis' in window){
+        const utter = new SpeechSynthesisUtterance(msg);
+        utter.rate = 1; utter.pitch = 1.1; utter.lang = 'id-ID';
+        window.speechSynthesis.cancel();
+        setTimeout(()=>window.speechSynthesis.speak(utter), 250);
+      }
+    }
+
+    // Auto confetti when opening the page
+    window.addEventListener('load', ()=>{
+      // small delay so it feels like a surprise
+      setTimeout(()=>{makeConfetti()}, 600);
+    });
+  </script></body>
+</html>
